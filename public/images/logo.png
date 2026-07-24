@@ -1,0 +1,7 @@
+<Image
+  src="/images/logo.png"
+  alt="PrimeFinish Services"
+  width={260}
+  height={80}
+  priority
+/>
