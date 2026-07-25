@@ -6,13 +6,20 @@
   --accent: #B08D57;
   --text: #2B2B2B;
   --white: #FFFFFF;
+  --dark-text: #1C1C1C;
+  --brand-blue: #0f4c81;
+  --brand-sky: #dbe8fb;
+  --primary-blue: #0f4c81;
+  --primary-green: #1a73e8;
 }
 html {
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
-  background: #ffffff;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ebf3ff 0%, #ffffff 45%, #dbe8fb 100%);
   color: var(--dark-text);
   font-family: var(--font-inter);
   overflow-x: hidden;

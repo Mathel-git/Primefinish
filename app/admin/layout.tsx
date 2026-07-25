@@ -76,7 +76,7 @@ const links = [
 
 
   return (
-    <div className="min-h-screen flex bg-[#F6F7FB]">
+    <div className="min-h-screen flex bg-gradient-to-br from-white via-sky-50 to-sky-100">
 
       {/* Sidebar */}
       <aside className="w-72 bg-[#1C1C1C] text-white flex flex-col">
