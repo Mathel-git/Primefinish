@@ -46,7 +46,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-24 bg-[#f8f8f8]"
+      className="py-16 md:py-20 lg:py-24 bg-[#f8f8f8]"
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-20">
 
@@ -58,11 +58,11 @@ export default function Testimonials() {
             Testimonials
           </span>
 
-          <h2 className="mt-4 text-4xl lg:text-5xl font-bold text-[#222]">
+          <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold text-[#222]">
             What Our Clients Say
           </h2>
 
-          <p className="mt-5 text-gray-600 leading-relaxed">
+          <p className="mt-5 text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl mx-auto">
             Trusted by homeowners, businesses and property managers who rely
             on PrimeFinish Services for exceptional cleaning solutions.
           </p>
@@ -93,7 +93,7 @@ export default function Testimonials() {
 
         {!loading && testimonials.length > 0 && (
 
-          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-8 mt-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8 mt-16">
 
             {testimonials.map((item, index) => (
 
@@ -117,7 +117,7 @@ export default function Testimonials() {
                 whileHover={{
                   y: -8,
                 }}
-                className="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all border border-gray-100"
+                className="bg-white rounded-3xl p-6 md:p-8shadow-sm hover:shadow-xl transition-all border border-gray-100"
               >
 
                 <div className="flex gap-1">
@@ -136,16 +136,20 @@ export default function Testimonials() {
 
                 </div>
 
-                <p className="mt-6 text-gray-600 leading-8 italic">
+                <p className="mt-6 text-sm md:text-base text-gray-600 leading-7 md:leading-8 italic">
                   "{item.review}"
                 </p>
 
                 <div className="flex items-center gap-4 mt-8">
 
-                  <div className="relative w-14 h-14 rounded-full overflow-hidden">
+                  <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-full overflow-hidden">
 
                     <Image
-                      src={item.image}
+                      src={
+  item.image && item.image.trim() !== ""
+    ? item.image
+    : "/images/avatar-placeholder.jpg"
+}
                       alt={item.name}
                       fill
                       className="object-cover"
@@ -155,7 +159,7 @@ export default function Testimonials() {
 
                   <div>
 
-                    <h4 className="font-semibold text-[#222]">
+                    <h4 className="text-base md:text-lg font-semibold text-[#222]">
                       {item.name}
                     </h4>
 

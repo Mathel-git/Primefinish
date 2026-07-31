@@ -61,7 +61,29 @@ export async function PATCH(
 
     const service = await Service.findByIdAndUpdate(
       id,
-      body,
+      {
+        title: body.title,
+        slug: body.slug,
+        shortDescription: body.shortDescription,
+        description: body.description,
+        image: body.image,
+        featured: body.featured ?? false,
+
+        benefits: body.benefits ?? [],
+
+        includes: body.includes ?? [],
+
+        process:
+          body.process ?? [
+            "Book Service",
+            "Schedule Appointment",
+            "Professional Cleaning",
+            "Quality Inspection",
+            "Enjoy Your Space",
+          ],
+
+        faqs: body.faqs ?? [],
+      },
       {
         new: true,
         runValidators: true,

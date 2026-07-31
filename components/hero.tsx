@@ -48,14 +48,32 @@ export default function Hero() {
   const hero = website.hero;
 
   return (
-    <section className="relative bg-[#F8F6F2] pt-52 pb-24 overflow-hidden">
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#B08D57]/10 rounded-full blur-3xl" />
+    <section className="relative bg-[#F8F6F2] pt-32
+sm:pt-36
+md:pt-40
+lg:pt-48
+xl:pt-52 pb-16 md:pb-20 lg:pb-24 overflow-hidden">
+      <div className="
+absolute
+top-0
+right-0
+w-[260px]
+h-[260px]
+md:w-[400px]
+md:h-[400px]
+lg:w-[500px]
+lg:h-[500px]
+bg-[#B08D57]/10
+rounded-full
+blur-3xl
+"/>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-16 items-center">
+        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 md:gap-14 lg:gap-16 items-center">
 
           {/* LEFT */}
           <motion.div
+          className="text-center lg:text-left"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -64,51 +82,59 @@ export default function Hero() {
               {hero.badge}
             </span>
 
-            <h1 className="mt-6 text-[#1C1C1C] text-5xl md:text-6xl xl:text-7xl font-bold leading-[1.05]">
+            <h1 className="mt-5 text-[#1C1C1C] text-4xl
+sm:text-5xl
+md:text-6xl
+lg:text-6xl
+xl:text-7xl
+font-bold leading-tight text-center lg:text-left">
               {hero.title}
             </h1>
 
-            <p className="mt-8 text-gray-600 text-lg leading-relaxed max-w-xl">
+            <p className="mt-6 text-gray-600 text-base md:text-lg leading-relaxed max-w-lg
+lg:max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
               {hero.description}
             </p>
 
-            <div className="flex flex-wrap gap-4 mt-10">
+            <div className="flex flex-col sm:flex-row gap-4 mt-8 justify-center lg:justify-start">
               <a
                 href={hero.primaryButtonLink}
-                className="bg-[#1C1C1C] hover:bg-[#B08D57] text-white px-8 py-4 rounded-full transition"
+                className="bg-[#1C1C1C] hover:bg-[#B08D57] text-white px-8 py-4 rounded-full transition w-full sm:w-auto text-center"
               >
                 {hero.primaryButtonText}
               </a>
 
               <a
                 href={hero.secondaryButtonLink}
-                className="border border-[#1C1C1C] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white px-8 py-4 rounded-full transition"
+               className="border border-[#1C1C1C] text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white px-8 py-4 rounded-full transition w-full sm:w-auto text-center"
               >
                 {hero.secondaryButtonText}
               </a>
             </div>
 
-            <div className="flex gap-12 mt-14">
-              <div>
-                <h3 className="text-3xl font-bold text-[#1C1C1C]">
-                  {hero.projectsCompleted}+
-                </h3>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-8 md:gap-14 mt-10">
 
-                <p className="text-gray-500 text-sm">
-                  Projects Completed
-                </p>
-              </div>
+  <div className="text-center">
+    <h3 className="text-3xl font-bold text-[#1C1C1C]">
+      {hero.projectsCompleted}+
+    </h3>
 
-              <div>
-                <h3 className="text-3xl font-bold text-[#1C1C1C]">
-                  {hero.clientSatisfaction}
-                </h3>
+    <p className="text-gray-500 text-sm">
+      Projects Completed
+    </p>
+  </div>
 
-                <p className="text-gray-500 text-sm">
-                  Client Satisfaction
-                </p>
-              </div>
-            </div>
+  <div className="text-center">
+    <h3 className="text-3xl font-bold text-[#1C1C1C]">
+      {hero.clientSatisfaction}
+    </h3>
+
+    <p className="text-gray-500 text-sm">
+      Client Satisfaction
+    </p>
+  </div>
+
+</div>
           </motion.div>
 
           {/* RIGHT */}
@@ -128,11 +154,32 @@ export default function Hero() {
   width={1200}
   height={700}
   sizes="(max-width: 768px) 100vw, 50vw"
-  className="w-full h-auto rounded-[30px] shadow-2xl"
+  className="
+w-full
+aspect-[4/3]
+lg:aspect-auto
+object-cover
+rounded-[24px]
+md:rounded-[30px]
+shadow-2xl
+"
 />
 
-            <div className="absolute -bottom-8 -left-8 bg-white p-8 rounded-3xl shadow-2xl max-w-[260px]">
-              <h3 className="text-[#1C1C1C] text-2xl font-bold">
+            <div className="
+absolute
+bottom-4
+left-4
+md:-bottom-8
+md:-left-8
+bg-white
+p-5
+md:p-8
+rounded-3xl
+shadow-2xl
+max-w-[190px]
+sm:max-w-[220px]
+md:max-w-[260px]">
+              <h3 className="text-[#1C1C1C] text-xl md:text-2xl font-bold">
                 {hero.floatingTitle}
               </h3>
 

@@ -81,7 +81,7 @@ export default function Footer() {
 
         <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
 
-          <div className="grid lg:grid-cols-3 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center text-center lg:text-left">
 
             <div>
 
@@ -94,14 +94,14 @@ export default function Footer() {
 
             </div>
 
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
 
               <Phone
                 size={34}
                 className="text-[#C7B59A]"
               />
 
-              <span className="text-white text-3xl font-bold">
+             <span className="text-white text-xl sm:text-2xl lg:text-3xl font-bold break-all">
 
                 {website.contact.phone}
 
@@ -109,7 +109,7 @@ export default function Footer() {
 
             </div>
 
-            <div className="flex justify-start lg:justify-end">
+          <div className="flex justify-center lg:justify-end">
 
               <Link
                 href="/contact"
@@ -134,7 +134,7 @@ export default function Footer() {
 
         <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
 
-          <div className="grid lg:grid-cols-4 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
 
             {/* ================= CONTACT ================= */}
 
@@ -151,12 +151,12 @@ export default function Footer() {
                 alt={website.companyName}
                 width={220}
                 height={77}
-                className="mb-8"
+               className="mb-8 w-[180px] md:w-[220px] h-auto"
               />
 
               <div className="space-y-5">
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3">
 
                   <Phone
                     size={20}
@@ -171,7 +171,7 @@ export default function Footer() {
 
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3">
 
                   <Mail
                     size={20}
@@ -186,7 +186,7 @@ export default function Footer() {
 
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex items-start gap-3">
 
                   <MapPin
                     size={20}
@@ -316,7 +316,7 @@ export default function Footer() {
 
               </h4>
 
-              <div className="flex gap-4">
+             <div className="flex flex-wrap gap-4">
 
                 {website.social.facebook && (
 
@@ -374,7 +374,7 @@ export default function Footer() {
 
               <form className="space-y-4">
 
-                <div className="grid md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                   <input
                     type="text"
@@ -423,7 +423,16 @@ export default function Footer() {
               Navigation
             </h3>
 
-            <div className="flex flex-wrap gap-x-10 gap-y-4 text-lg">
+          <div className="
+grid
+grid-cols-2
+sm:grid-cols-3
+lg:flex
+lg:flex-wrap
+gap-4
+text-base
+lg:text-lg
+">
 
               <Link
                 href="/about"
@@ -479,13 +488,27 @@ export default function Footer() {
 
       <section className="bg-[#F3F3F3] py-6">
 
-        <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="
+max-w-7xl
+mx-auto
+px-6
+md:px-10
+lg:px-20
+flex
+flex-col
+md:flex-row
+items-center
+justify-between
+gap-3
+text-center
+md:text-left
+">
 
-          <p className="text-gray-700">
+          <p className="text-gray-700 text-sm md:text-base">
             {website.footer.copyright}
           </p>
 
-          <p className="text-gray-500">
+         <p className="text-gray-500 text-sm md:text-base">
             Premium Cleaning Solutions
           </p>
 

@@ -47,9 +47,9 @@ export default function CTABanner() {
   }, []);
 
   return (
-    <section className="py-24 bg-gradient-to-r from-[#F8F6F2] via-[#48575c] to-[#F8F6F2] text-white">
+    <section className="py-16 md:py-20 lg:py-24 bg-gradient-to-r from-[#F8F6F2] via-[#48575c] to-[#F8F6F2] text-white">
 
-      <div className="max-w-5xl mx-auto px-6 text-center">
+      <div className="max-w-5xl mx-auto px-6 md:px-10 lg:px-20 text-center">
 
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
@@ -58,25 +58,25 @@ export default function CTABanner() {
             y: 0,
           }}
           viewport={{ once: true }}
-          className="text-4xl md:text-6xl font-bold"
+        className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
         >
           {website.ctaTitle}
         </motion.h2>
 
-        <p className="mt-6 text-lg text-white/80 max-w-3xl mx-auto">
+        <p className="mt-5 text-base md:text-lg text-white/80 leading-7 md:leading-8 max-w-3xl mx-auto">
           {website.ctaDescription}
         </p>
 
-        <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+        <div className="mt-8 md:mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
 
           <Link href={website.ctaPrimaryLink}>
-            <button className="bg-white text-[#1A3C6E] px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
+            <button className="w-full sm:w-auto bg-white text-[#1A3C6E] px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
               {website.ctaPrimaryText}
             </button>
           </Link>
 
           <Link href={website.ctaSecondaryLink}>
-            <button className="border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#1A3C6E] transition">
+            <button className="w-full sm:w-auto border border-white px-8 py-4 rounded-full hover:bg-white hover:text-[#1A3C6E] transition">
               {website.ctaSecondaryText}
             </button>
           </Link>

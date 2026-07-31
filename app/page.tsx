@@ -1,5 +1,6 @@
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 import Testimonials from "@/components/testimonials";
 import BookingForm from "@/components/booking-form";
 import FAQ from "@/components/faq";
@@ -11,6 +12,8 @@ export default function Home() {
       <Navbar />
 
       <Hero />
+
+      <WhyChooseUs />
 
       <Testimonials />
 

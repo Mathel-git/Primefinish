@@ -6,9 +6,13 @@ export async function GET() {
   try {
     await connectDB();
 
-    const services = await Service.find().sort({
-      createdAt: -1,
-    });
+    const services = await Service.find()
+      .sort({ createdAt: -1 })
+      .lean();
+
+    console.log("========== FIRST SERVICE ==========");
+    console.log(JSON.stringify(services[0], null, 2));
+    console.log("===================================");
 
     return NextResponse.json({
       success: true,
@@ -30,15 +34,35 @@ export async function GET() {
   }
 }
 
-export async function POST(
-  req: NextRequest
-) {
+export async function POST(req: NextRequest) {
   try {
     await connectDB();
 
     const body = await req.json();
 
-    const service = await Service.create(body);
+    const service = await Service.create({
+      title: body.title,
+      slug: body.slug,
+      shortDescription: body.shortDescription,
+      description: body.description,
+      image: body.image,
+      featured: body.featured ?? false,
+
+      benefits: body.benefits ?? [],
+
+      includes: body.includes ?? [],
+
+      process:
+        body.process ?? [
+          "Book Service",
+          "Schedule Appointment",
+          "Professional Cleaning",
+          "Quality Inspection",
+          "Enjoy Your Space",
+        ],
+
+      faqs: body.faqs ?? [],
+    });
 
     return NextResponse.json(
       {

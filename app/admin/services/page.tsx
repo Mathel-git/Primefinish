@@ -5,15 +5,29 @@ import Image from "next/image";
 import { Pencil, Trash2, Star, Search } from "lucide-react";
 
 import ServiceForm from "@/components/admin/ServiceForm";
-
 interface Service {
   _id: string;
+
   title: string;
   slug: string;
+
   shortDescription: string;
   description: string;
+
   image: string;
+
   featured: boolean;
+
+  benefits: string[];
+
+  includes: string[];
+
+  process: string[];
+
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
 }
 
 export default function ServicesPage() {
@@ -128,14 +142,13 @@ export default function ServicesPage() {
             <thead className="bg-[#1C1C1C] text-white">
 
               <tr>
-
-                <th className="p-5 text-left">Image</th>
+              <th className="p-5 text-left">Image</th>
                 <th className="p-5 text-left">Title</th>
                 <th className="p-5 text-left">Slug</th>
                 <th className="p-5 text-left">Description</th>
                 <th className="p-5 text-center">Featured</th>
+                <th className="p-5 text-center">Details</th>
                 <th className="p-5 text-center">Actions</th>
-
               </tr>
 
             </thead>
@@ -196,21 +209,30 @@ export default function ServicesPage() {
                       </p>
                     </td>
 
-                    <td className="text-center">
+                   <td className="text-center">
+  {service.featured ? (
+    <Star
+      size={18}
+      className="mx-auto fill-yellow-500 text-yellow-500"
+    />
+  ) : (
+    "-"
+  )}
+</td>
 
-                      {service.featured ? (
-                        <Star
-                          size={18}
-                          className="mx-auto fill-yellow-500 text-yellow-500"
-                        />
-                      ) : (
-                        "-"
-                      )}
+<td className="text-center text-sm text-gray-600">
 
-                    </td>
+  <div>{service.benefits?.length || 0} Benefits</div>
 
-                    <td>
+  <div>{service.includes?.length || 0} Included</div>
 
+  <div>{service.process?.length || 0} Steps</div>
+
+  <div>{service.faqs?.length || 0} FAQs</div>
+
+</td>
+
+<td>
                       <div className="flex justify-center gap-3">
 
                         <button

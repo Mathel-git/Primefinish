@@ -77,8 +77,8 @@ export default function BookingForm() {
   }
 
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6 lg:px-20">
+    <section className="py-16 md:py-20 lg:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
 
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -86,11 +86,11 @@ export default function BookingForm() {
           viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-[#081120]">
+          -<h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#081120] leading-tight">
             Book Our Cleaning Service
           </h2>
 
-          <p className="mt-5 text-gray-600">
+          <p className="mt-5 text-gray-600 text-base md:text-lg leading-7 max-w-2xl mx-auto">
             Tell us about your cleaning requirements and our team will
             contact you shortly with a free quotation.
           </p>
@@ -102,12 +102,12 @@ export default function BookingForm() {
           initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 bg-white rounded-3xl shadow-xl border border-gray-100 p-8 space-y-6"
+          className="mt-10 md:mt-16 bg-white rounded-3xl shadow-xl border border-gray-100 p-5 md:p-8 space-y-6"
         >
 
           {/* Personal Information */}
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <div className="grid md:grid-cols-2 gap-5 md:gap-6">
 
             <input
               required
@@ -116,7 +116,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("name", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
             <input
@@ -127,7 +127,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("email", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
           </div>
@@ -141,7 +141,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("phone", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
             <select
@@ -150,7 +150,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("service", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             >
               <option value="">Select Service</option>
               <option>Residential Cleaning</option>
@@ -173,7 +173,7 @@ export default function BookingForm() {
             onChange={(e) =>
               updateField("address", e.target.value)
             }
-            className="w-full border rounded-xl p-4"
+            className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
           />
 
           {/* Date & Time */}
@@ -187,7 +187,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("preferredDate", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
             <input
@@ -196,7 +196,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("preferredTime", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
           </div>
@@ -210,7 +210,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("propertyType", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             >
               <option value="">Property Type</option>
               <option>Apartment</option>
@@ -228,7 +228,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("squareMeters", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
           </div>
@@ -244,7 +244,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("bedrooms", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition"
             />
 
             <input
@@ -254,7 +254,7 @@ export default function BookingForm() {
               onChange={(e) =>
                 updateField("bathrooms", e.target.value)
               }
-              className="border rounded-xl p-4"
+              className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition resize-none"
             />
 
           </div>
@@ -268,13 +268,13 @@ export default function BookingForm() {
             onChange={(e) =>
               updateField("notes", e.target.value)
             }
-            className="w-full border rounded-xl p-4"
+            className="w-full border rounded-xl p-4 text-base focus:outline-none focus:ring-2 focus:ring-[#B08D57] focus:border-[#B08D57] transition resize-none"
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#1A3C6E] hover:bg-[#00A3E0] text-white py-4 rounded-xl font-semibold transition"
+            className="w-full bg-[#1A3C6E] hover:bg-[#00A3E0] text-white py-4 rounded-xl font-semibold text-base md:text-lg transition duration-300"
           >
             {loading ? "Submitting..." : "Book Cleaning Service"}
           </button>

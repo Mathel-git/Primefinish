@@ -45,6 +45,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] =
+  useState(false);
 
   const [website, setWebsite] =
     useState<WebsiteData | null>(null);
@@ -62,6 +64,8 @@ export default function Navbar() {
       handleScroll
     );
 
+    
+  
     return () =>
       window.removeEventListener(
         "scroll",
@@ -110,7 +114,7 @@ return (
 
     <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
 
-      <div className="h-10 flex items-center justify-between text-xs md:text-sm">
+      <div className="h-10 flex items-center justify-between text-[11px] md:text-sm">
 
         <div className="hidden md:flex items-center gap-6">
 
@@ -136,7 +140,7 @@ return (
 
         </div>
 
-       <div className="flex items-center gap-5 ml-auto">
+       <div className="flex items-center gap-3 md:gap-5 ml-auto">
 
   {website.social.facebook && (
     <a
@@ -192,7 +196,7 @@ return (
 
     <div className="max-w-7xl mx-auto px-6 md:px-10 lg:px-20">
 
-      <div className="h-24 flex items-center justify-between">
+      <div className="h-20 lg:h-24 flex items-center justify-between">
 
         {/* LOGO */}
 
@@ -201,14 +205,14 @@ return (
           className="flex items-center"
         >
 
-   <Image
+  <Image
   src={website.logo || "/images/Primefinish-logo.png"}
   alt={website.companyName || "PrimeFinish Services"}
   width={220}
   height={77}
   priority
+  className="w-[170px] md:w-[200px] lg:w-[220px] h-auto"
 />
-
         </Link>
 
 {/* Desktop Navigation */}
@@ -217,14 +221,14 @@ return (
 
   <Link
     href="/"
-    className="hover:text-[#B08D57] transition-colors"
+    className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
   >
     Home
   </Link>
 
   <Link
     href="/about"
-    className="hover:text-[#B08D57] transition-colors"
+    className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
   >
     About
   </Link>
@@ -254,7 +258,7 @@ return (
 
       <div className="absolute top-full left-0 pt-4 z-50">
 
-        <div className="w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 py-4">
+        <div className="w-80 bg-white rounded-3xl shadow-2xl border border-gray-100 py-5">
 
           {services.length > 0 ? (
 
@@ -263,7 +267,7 @@ return (
               <Link
                 key={service._id}
                 href={`/services/${service.slug}`}
-                className="block px-6 py-3 text-sm text-gray-700 hover:bg-[#F8F6F2] hover:text-[#B08D57] transition"
+                className="block px-6 py-2 text-[15px] hover:bg-[#F8F6F2] hover:text-[#B08D57] transition"
                 onClick={() => setServicesOpen(false)}
               >
                 {service.title}
@@ -289,28 +293,28 @@ return (
 
   <Link
     href="/projects"
-    className="hover:text-[#B08D57] transition-colors"
+    className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
   >
     Projects
   </Link>
 
   <Link
   href="/gallery"
-  className="hover:text-[#B08D57] transition-colors"
+  className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
 >
   Gallery
 </Link>
 
   <Link
     href="/testimonials"
-    className="hover:text-[#B08D57] transition-colors"
+    className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
   >
     Testimonials
   </Link>
 
   <Link
     href="/contact"
-    className="hover:text-[#B08D57] transition-colors"
+    className="relative hover:text-[#B08D57] transition-colors after:absolute after:left-0 after:-bottom-2 after:h-[2px] after:w-0 after:bg-[#B08D57] hover:after:w-full after:transition-all"
   >
     Contact
   </Link>
@@ -323,7 +327,7 @@ return (
 
   <Link href="/contact">
 
-    <button className="bg-[#1C1C1C] hover:bg-[#B08D57] text-white px-8 py-3 rounded-full transition duration-300">
+    <button className="bg-[#1C1C1C] hover:bg-[#B08D57] text-white px-9 py-3.5 rounded-full font-semibold transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">
 
       Get Free Quote
 
@@ -355,54 +359,130 @@ return (
 
       {/* MOBILE MENU */}
 
-      {open && (
+{open && (
+<div className="fixed inset-0 top-[120px] bg-white z-40 overflow-y-auto lg:hidden">
+<div className="px-6 py-6">
 
-        <div className="lg:hidden bg-white shadow-lg">
+<div className="flex flex-col">
 
-          <div className="p-6 space-y-5">
+<Link
+href="/"
+onClick={() => setOpen(false)}
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+>
+Home
+</Link>
 
-            <Link href="/">Home</Link>
+<Link
+href="/about"
+onClick={() => setOpen(false)}
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+>
+About
+</Link>
 
-            <Link href="/about">
-              About
-            </Link>
+{/* SERVICES */}
 
-            <Link href="/services">
-              Services
-            </Link>
+<button
+onClick={() =>
+setMobileServicesOpen(!mobileServicesOpen)
+}
+className="flex items-center justify-between py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+>
 
-            <Link href="/projects">
-              Projects
-            </Link>
+<span>Services</span>
 
-            <Link href="/gallery">
-              Gallery
-            </Link>
+<ChevronDown
+size={18}
+className={`transition-transform ${
+mobileServicesOpen ? "rotate-180" : ""
+}`}
+/>
 
-            <Link href="/testimonials">
-              Testimonials
-            </Link>
+</button>
 
-            <Link href="/contact">
-              Contact
-            </Link>
+{mobileServicesOpen && (
 
-            <Link href="/contact">
+<div className="pl-6 py-3 space-y-3 border-b bg-gray-50 rounded-lg">
 
-              <button className="w-full bg-[#1C1C1C] hover:bg-[#B08D57] text-white py-3 rounded-full">
+{services.map((service) => (
 
-                Get Free Quote
+<Link
+key={service._id}
+href={`/services/${service.slug}`}
+className="block py-3 text-gray-700 hover:text-[#B08D57] transition"
+onClick={() => {
+setOpen(false);
+setMobileServicesOpen(false);
+}}
+>
 
-              </button>
+{service.title}
 
-            </Link>
+</Link>
 
-          </div>
+))}
 
-        </div>
+</div>
 
-      )}
+)}
 
+<Link
+href="/projects"
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+onClick={() => setOpen(false)}
+>
+Projects
+</Link>
+
+<Link
+href="/gallery"
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+onClick={() => setOpen(false)}
+>
+Gallery
+</Link>
+
+<Link
+href="/testimonials"
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+onClick={() => setOpen(false)}
+>
+Testimonials
+</Link>
+
+<Link
+href="/contact"
+className="py-5 border-b border-gray-100 text-lg font-medium text-[#2B2B2B] hover:text-[#B08D57] transition-colors"
+onClick={() => setOpen(false)}
+>
+Contact
+</Link>
+
+<div className="mt-6">
+
+<Link
+href="/contact"
+onClick={() => setOpen(false)}
+>
+
+<button className="w-full bg-[#1C1C1C] text-white py-4 rounded-full font-semibold hover:bg-[#B08D57] transition">
+
+Get Free Quote
+
+</button>
+
+</Link>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+)}
     </header>
   );
 }

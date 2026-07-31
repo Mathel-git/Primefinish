@@ -5,12 +5,27 @@ import ImageUploader from "./ImageUploader";
 
 interface Service {
   _id?: string;
+
   title: string;
   slug: string;
+
   shortDescription: string;
   description: string;
+
   image: string;
+
   featured: boolean;
+
+  benefits: string[];
+
+  includes: string[];
+
+  process: string[];
+
+  faqs: {
+    question: string;
+    answer: string;
+  }[];
 }
 
 interface Props {
@@ -27,25 +42,44 @@ export default function ServiceForm({
   const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState<Service>({
-    title: "",
-    slug: "",
-    shortDescription: "",
-    description: "",
-    image: "",
-    featured: false,
-  });
+  title: "",
+  slug: "",
+  shortDescription: "",
+  description: "",
+  image: "",
+  featured: false,
 
+  benefits: [],
+
+  includes: [],
+
+  process: [],
+
+  faqs: [],
+});
   useEffect(() => {
     if (editing) {
       setForm({
-        _id: editing._id,
-        title: editing.title,
-        slug: editing.slug,
-        shortDescription: editing.shortDescription,
-        description: editing.description,
-        image: editing.image,
-        featured: editing.featured,
-      });
+  _id: editing._id,
+
+  title: editing.title,
+  slug: editing.slug,
+
+  shortDescription: editing.shortDescription,
+  description: editing.description,
+
+  image: editing.image,
+
+  featured: editing.featured,
+
+  benefits: editing.benefits ?? [],
+
+  includes: editing.includes ?? [],
+
+  process: editing.process ?? [],
+
+  faqs: editing.faqs ?? [],
+});
     }
   }, [editing]);
 
@@ -55,6 +89,35 @@ export default function ServiceForm({
       [key]: value,
     }));
   }
+
+function addFaq() {
+  updateField("faqs", [
+    ...form.faqs,
+    {
+      question: "",
+      answer: "",
+    },
+  ]);
+}
+
+function updateFaq(
+  index: number,
+  key: "question" | "answer",
+  value: string
+) {
+  const updated = [...form.faqs];
+
+  updated[index][key] = value;
+
+  updateField("faqs", updated);
+}
+
+function removeFaq(index: number) {
+  updateField(
+    "faqs",
+    form.faqs.filter((_, i) => i !== index)
+  );
+}
 
   function generateSlug(title: string) {
     return title
@@ -106,6 +169,10 @@ export default function ServiceForm({
           description: "",
           image: "",
           featured: false,
+          benefits: [],
+          includes: [],
+          process: [],
+          faqs: [],
         });
       }
 
@@ -184,6 +251,184 @@ export default function ServiceForm({
         }
         required
       />
+      <div>
+
+  <label className="block font-semibold mb-2">
+    Benefits
+  </label>
+
+  <p className="text-sm text-gray-500 mb-3">
+    Enter one benefit per line.
+  </p>
+
+  <textarea
+    rows={6}
+    className="w-full border rounded-xl p-4"
+    placeholder={`Eco-friendly products
+Flexible scheduling
+Background checked staff
+Premium equipment`}
+    value={form.benefits.join("\n")}
+    onChange={(e) =>
+      updateField(
+        "benefits",
+        e.target.value
+          .split("\n")
+          .map((item) => item.trim())
+          .filter(Boolean)
+      )
+    }
+  />
+
+  <div>
+
+  <label className="block font-semibold mb-2">
+    What's Included
+  </label>
+
+  <p className="text-sm text-gray-500 mb-3">
+    Enter one item per line.
+  </p>
+
+  <textarea
+    rows={6}
+    className="w-full border rounded-xl p-4"
+    placeholder={`Dusting
+Vacuuming
+Kitchen Cleaning
+Bathroom Sanitisation
+Window Cleaning`}
+    value={form.includes.join("\n")}
+    onChange={(e) =>
+      updateField(
+        "includes",
+        e.target.value
+          .split("\n")
+          .map(item => item.trim())
+          .filter(Boolean)
+      )
+    }
+  />
+
+  <div>
+
+  <label className="block font-semibold mb-2">
+    How It Works
+  </label>
+
+  <p className="text-sm text-gray-500 mb-3">
+    Enter one step per line.
+  </p>
+
+  <textarea
+    rows={6}
+    className="w-full border rounded-xl p-4"
+    placeholder={`Book Service
+Schedule Appointment
+Professional Cleaning
+Quality Inspection
+Enjoy Your Clean Space`}
+    value={form.process.join("\n")}
+    onChange={(e) =>
+      updateField(
+        "process",
+        e.target.value
+          .split("\n")
+          .map(item => item.trim())
+          .filter(Boolean)
+      )
+    }
+  />
+
+
+  <div>
+
+  <div className="flex items-center justify-between mb-4">
+
+    <div>
+
+      <h3 className="font-semibold text-lg">
+        Frequently Asked Questions
+      </h3>
+
+      <p className="text-sm text-gray-500">
+        Add common questions customers ask.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      onClick={addFaq}
+      className="bg-[#C7B59A] hover:bg-[#b49e7f] text-white px-5 py-2 rounded-lg"
+    >
+      + Add FAQ
+    </button>
+
+  </div>
+
+  <div className="space-y-6">
+
+    {form.faqs.map((faq, index) => (
+
+      <div
+        key={index}
+        className="border rounded-xl p-5 bg-gray-50"
+      >
+
+        <input
+          type="text"
+          placeholder="Question"
+          className="w-full border rounded-lg p-3 mb-3"
+          value={faq.question}
+          onChange={(e) =>
+            updateFaq(
+              index,
+              "question",
+              e.target.value
+            )
+          }
+        />
+
+        <textarea
+          rows={4}
+          placeholder="Answer"
+          className="w-full border rounded-lg p-3"
+          value={faq.answer}
+          onChange={(e) =>
+            updateFaq(
+              index,
+              "answer",
+              e.target.value
+            )
+          }
+        />
+
+        <div className="mt-3 text-right">
+
+          <button
+            type="button"
+            onClick={() => removeFaq(index)}
+            className="text-red-600 hover:text-red-700"
+          >
+            Remove FAQ
+          </button>
+
+        </div>
+
+      </div>
+
+    ))}
+
+  </div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 
       <div className="flex items-center gap-3">
         <input

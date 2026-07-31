@@ -5,6 +5,11 @@ import {
   Document,
 } from "mongoose";
 
+interface IFaq {
+  question: string;
+  answer: string;
+}
+
 export interface IService extends Document {
   title: string;
   slug: string;
@@ -12,6 +17,11 @@ export interface IService extends Document {
   description?: string;
   image?: string;
   featured: boolean;
+
+  benefits: string[];
+  includes: string[];
+  process: string[];
+  faqs: IFaq[];
 }
 
 const ServiceSchema = new Schema<IService>(
@@ -51,6 +61,43 @@ const ServiceSchema = new Schema<IService>(
       type: Boolean,
       default: false,
     },
+
+    // NEW FIELDS
+
+    benefits: {
+      type: [String],
+      default: [],
+    },
+
+    includes: {
+      type: [String],
+      default: [],
+    },
+
+    process: {
+      type: [String],
+      default: [
+        "Book Service",
+        "Schedule Appointment",
+        "Professional Cleaning",
+        "Quality Inspection",
+        "Enjoy Your Space",
+      ],
+    },
+
+    faqs: [
+      {
+        question: {
+          type: String,
+          default: "",
+        },
+
+        answer: {
+          type: String,
+          default: "",
+        },
+      },
+    ],
   },
   {
     timestamps: true,
