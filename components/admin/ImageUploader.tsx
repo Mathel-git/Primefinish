@@ -46,54 +46,57 @@ export default function ImageUploader({
     setUploading(false);
   }
 
-  return (
-    <div>
+ return (
+  <div>
+    {value && (
+      <div className="mb-4">
+        <Image
+          src={value}
+          alt="Preview"
+          width={600}
+          height={400}
+          className="rounded-xl border object-cover w-full h-64"
+        />
+      </div>
+    )}
 
-      {value ? (
+    <div className="flex gap-3">
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-lg"
+      >
+        {value ? "Replace Image" : "Upload Image"}
+      </button>
 
-        <div className="mb-4">
-
-          <Image
-            src={value}
-            alt="Preview"
-            width={600}
-            height={400}
-            className="rounded-xl border object-cover w-full h-64"
-          />
-
-        </div>
-
-      ) : (
-
-        <div
-          className="border-2 border-dashed rounded-xl p-12 text-center text-gray-500 cursor-pointer hover:border-blue-500"
-          onClick={() =>
-            inputRef.current?.click()
-          }
+      {value && (
+        <button
+          type="button"
+          onClick={() => onChange("")}
+          className="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-lg"
         >
-          Click to upload image
-        </div>
-
+          Remove
+        </button>
       )}
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        hidden
-        onChange={(e) => {
-          if (e.target.files?.length) {
-            uploadFile(e.target.files[0]);
-          }
-        }}
-      />
-
-      {uploading && (
-        <p className="mt-4 text-blue-600">
-          Uploading image...
-        </p>
-      )}
-
     </div>
-  );
+
+    <input
+      ref={inputRef}
+      type="file"
+      accept="image/*"
+      hidden
+      onChange={(e) => {
+        if (e.target.files?.length) {
+          uploadFile(e.target.files[0]);
+        }
+      }}
+    />
+
+    {uploading && (
+      <p className="mt-4 text-blue-600">
+        Uploading image...
+      </p>
+    )}
+  </div>
+);
 }
