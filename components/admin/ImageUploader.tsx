@@ -75,6 +75,8 @@ export default function ImageUploader({
           onClick={() => onChange("")}
           className="bg-red-500 hover:bg-red-600 text-white px-5 py-3 rounded-lg"
         >
+
+
           Remove
         </button>
       )}
@@ -91,6 +93,7 @@ export default function ImageUploader({
         }
       }}
     />
+
 
     {uploading && (
       <p className="mt-4 text-blue-600">
